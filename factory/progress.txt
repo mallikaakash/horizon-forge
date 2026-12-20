@@ -1,0 +1,3 @@
+# Factory progress (append-only)
+
+Format: YYYY-MM-DD | US-XXX | <commit-sha> | notes

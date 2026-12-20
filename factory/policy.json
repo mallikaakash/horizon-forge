@@ -1,0 +1,29 @@
+{
+  "$schema": "./policy.schema.json",
+  "version": 1,
+  "storyPlaybookDefault": "feature",
+  "longHorizonPlaybook": "autonomous-run",
+  "loopInterval": "45m",
+  "playbookByStoryKind": {
+    "feature": "feature",
+    "refactor": "refactor",
+    "bug": "bug-fix",
+    "perf": "perf-issue",
+    "prototype": "prototype",
+    "investigation": "investigation",
+    "eval": "eval-optimize"
+  },
+  "maxReworkPerStory": 5,
+  "maxOptimizeIterations": 12,
+  "compoundPredicate": {
+    "product": "jq '[.userStories[].passes] | all' tasks/prd.json",
+    "verify": "./scripts/verify.sh",
+    "metricsOptional": "jq '[.milestones[].passes] | all' tasks/metrics.json 2>/dev/null || true"
+  },
+  "autonomous": {
+    "askQuestionAllowed": false,
+    "surfaceDeadEnd": true,
+    "neverRelaxPredicate": true,
+    "oneStoryPerIterationDefault": true
+  }
+}
