@@ -1,0 +1,21 @@
+{
+  "project": "ExampleProduct",
+  "branchName": "feat/mvp",
+  "description": "Minimal example queue for the harness",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Harness smoke story",
+      "description": "Prove factory scripts and verify gate work",
+      "acceptanceCriteria": [
+        "./scripts/verify.sh exits 0",
+        "factory/decisions.tsv has header row"
+      ],
+      "priority": 1,
+      "passes": false,
+      "kind": "feature",
+      "notes": ""
+    }
+  ],
+  "backlog": []
+}

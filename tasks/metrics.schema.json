@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "factory metrics",
+  "type": "object",
+  "required": ["project", "milestones"],
+  "properties": {
+    "project": { "type": "string" },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "predicate", "priority", "passes"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "predicate": { "type": "string" },
+          "goldenRef": { "type": "string" },
+          "evalRef": { "type": "string" },
+          "priority": { "type": "integer" },
+          "passes": { "type": "boolean" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}
