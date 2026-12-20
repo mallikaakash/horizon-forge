@@ -43,6 +43,21 @@
           "playbook": {
             "type": "string",
             "description": "factory/playbooks name without .md"
+          },
+          "allocation": {
+            "type": "string",
+            "enum": ["sequential", "parallel-ok"],
+            "default": "sequential",
+            "description": "parallel-ok only when parallelGroup set and disjoint filesHint"
+          },
+          "parallelGroup": {
+            "type": "string",
+            "description": "Stories with same group may run in one wave"
+          },
+          "filesHint": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Paths this story may touch; required for parallel-ok waves"
           }
         }
       }

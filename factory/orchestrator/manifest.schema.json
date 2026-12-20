@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "factory run manifest",
+  "type": "object",
+  "required": ["version", "mode", "runs"],
+  "properties": {
+    "version": { "type": "integer" },
+    "mode": { "enum": ["sequential", "parallel-wave"] },
+    "barrier": {
+      "type": ["object", "null"],
+      "properties": {
+        "type": { "enum": ["merge-verify"] },
+        "storyIds": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["runId", "runType", "storyId", "blocking", "isolation"],
+        "properties": {
+          "runId": { "type": "string" },
+          "runType": { "enum": ["implement", "review", "eval"] },
+          "storyId": { "type": "string" },
+          "blocking": { "type": "boolean" },
+          "subagent": {
+            "type": "object",
+            "properties": {
+              "runInBackground": { "type": "boolean" },
+              "subagentType": { "type": "string" }
+            }
+          },
+          "isolation": {
+            "type": "object",
+            "required": ["kind"],
+            "properties": {
+              "kind": {
+                "enum": ["worktree", "clone", "sandbox", "cloud", "review-readonly"]
+              },
+              "path": { "type": "string" },
+              "branch": { "type": "string" },
+              "commitSha": { "type": "string" },
+              "readOnly": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

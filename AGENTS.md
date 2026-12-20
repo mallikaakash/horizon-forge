@@ -48,10 +48,12 @@ Use project skills under `.cursor/skills/`:
 | `factory-spec` | Mission start — in-chat PRD clarification |
 | `factory-approve` | User says `Approved` → stories + execute + first run |
 | `factory-stories` | Used inside factory-approve (or manual regen) |
-| `factory-run` | One story |
+| `factory-conductor` | Allocate, dispatch, barriers, isolated review |
+| `factory-review` | Fresh subagent only — read-only review at SHA |
+| `factory-run` | Single implement worker (usually spawned by conductor) |
 | `factory-long-horizon` | Loop until predicate true |
 
-Entry: `factory/START.md`.
+Entry: `factory/START.md`. Orchestrator: `docs/ORCHESTRATOR.md`.
 
 ## Long horizon
 

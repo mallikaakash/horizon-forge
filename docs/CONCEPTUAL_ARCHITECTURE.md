@@ -373,6 +373,8 @@ The **long-horizon-software-factory** repo implements the concepts above without
 
 See `docs/FACTORY.md` for operations. Pstack-style ideas (verifiable units, decision trail, autonomous predicate) are **reimplemented in-tree**, not delegated to `/poteto-mode`.
 
+**Orchestrator (implemented):** `docs/ORCHESTRATOR.md`, skill **factory-conductor**, `scripts/allocate-next.sh`, isolated **factory-review** with `requireApprovalBeforeComplete` gate on `mark-story-complete.sh`.
+
 ---
 
 ## 12. Repository layout (conceptual, not prescriptive)

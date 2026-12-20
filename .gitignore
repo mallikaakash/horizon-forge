@@ -3,3 +3,4 @@
 .env.*
 *.pem
 node_modules/
+.factory/

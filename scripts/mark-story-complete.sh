@@ -7,6 +7,7 @@ ID="${1:?usage: mark-story-complete.sh US-XXX}"
 command -v jq >/dev/null || { echo "jq required" >&2; exit 1; }
 [[ -f "$PRD" ]] || { echo "missing $PRD" >&2; exit 1; }
 
+"$ROOT/scripts/orchestrator/check-review-gate.sh" "$ID"
 "$ROOT/scripts/verify.sh"
 
 if ! jq -e --arg id "$ID" '.userStories[] | select(.id == $id)' "$PRD" >/dev/null; then

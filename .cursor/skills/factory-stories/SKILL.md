@@ -29,7 +29,8 @@ description: >-
 4. **Ban:** "looks good", "responsive", "clean code" without a check.
 5. **dependsOn** when stories share migrations or blocking APIs.
 6. **kind** / **playbook** when not default `feature` (see `factory/policy.json`).
-7. Cap **12–20** stories for first MVP; defer rest to `backlog` array.
+7. **allocation** default `sequential`. Use `parallel-ok` + `parallelGroup` + disjoint **filesHint** only for truly independent stories.
+8. Cap **12–20** stories for first MVP; defer rest to `backlog` array.
 
 ## Clarify before writing
 

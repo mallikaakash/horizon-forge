@@ -1,6 +1,6 @@
 {
   "$schema": "./policy.schema.json",
-  "version": 1,
+  "version": 2,
   "storyPlaybookDefault": "feature",
   "longHorizonPlaybook": "autonomous-run",
   "loopInterval": "45m",
@@ -25,5 +25,37 @@
     "surfaceDeadEnd": true,
     "neverRelaxPredicate": true,
     "oneStoryPerIterationDefault": true
+  },
+  "orchestrator": {
+    "conductorSkill": "factory-conductor",
+    "allocateScript": "./scripts/allocate-next.sh",
+    "defaultRunner": "worktree",
+    "parallelMax": 3,
+    "worktreeBase": ".factory/worktrees",
+    "cloneBase": ".factory/clones",
+    "stateFile": "factory/orchestrator/state.json"
+  },
+  "isolation": {
+    "implement": {
+      "worktree": { "enabled": true },
+      "clone": { "enabled": true },
+      "sandbox": {
+        "enabled": false,
+        "note": "Set HORIZON_RUNNER=sandbox when Sandcastle/Docker runner is wired"
+      },
+      "cloud": {
+        "enabled": false,
+        "note": "Set HORIZON_RUNNER=cloud for Cursor cloud / remote VM subagents"
+      }
+    }
+  },
+  "review": {
+    "isolated": true,
+    "readOnlyArtifact": true,
+    "freshContext": true,
+    "forbidSameSessionAsImplement": true,
+    "requireApprovalBeforeComplete": true,
+    "playbook": "review",
+    "artifactsDir": "factory/orchestrator/reviews"
   }
 }

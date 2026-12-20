@@ -34,10 +34,11 @@ Or `./scripts/factory-predicate.sh` exits 0.
 
 ## Each iteration
 
-1. `./scripts/pick-next-task.sh` → story or milestone.
-2. Run **factory-run** (story) or **eval-optimize** playbook (milestone).
-3. `./scripts/log-decision.sh` with phase `loop` and whether predicate moved.
-4. At most **one** new story `passes: true` per iteration unless story documents batching.
+1. Run **factory-conductor** tick: `./scripts/factory-conductor-step.sh` → manifest.
+2. Dispatch implement (blocking or background per manifest) → barrier if wave → **isolated review** each story → `mark-story-complete` when APPROVE + verify.
+3. Milestones: eval-optimize playbook (blocking, frozen eval).
+4. `./scripts/log-decision.sh` with phase `loop` and whether predicate moved.
+5. At most **one** new story `passes: true` per iteration unless story documents batching.
 
 ## Autonomous policy (`factory/policy.json`)
 

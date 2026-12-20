@@ -44,3 +44,7 @@ Edit `scripts/verify.sh` **below** the harness block for your stack (pnpm, pytes
 Add `eval/run.py`, golden manifests, and `tasks/metrics.json`. Use `kind: eval` stories and `eval-optimize` playbook.
 
 See `docs/CONCEPTUAL_ARCHITECTURE.md` for hybrid trigger + loop design.
+
+## Orchestrator
+
+Conductor + isolated review: **`docs/ORCHESTRATOR.md`**, skill **factory-conductor**.

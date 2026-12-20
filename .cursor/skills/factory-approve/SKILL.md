@@ -41,9 +41,8 @@ Append `factory/progress.txt`.
 
 Unless the user said approve **without** starting:
 
-1. Run `./scripts/factory-status.sh` and report phase + next story.  
-2. Run **factory-run** for the next story (`./scripts/factory-prompt.sh`).  
-3. If they asked for overnight / until done, also give **`/loop`** + paste `factory/LONG_HORIZON_PROMPT.md` and **factory-long-horizon**.
+1. Run **factory-conductor**: `./scripts/factory-conductor-step.sh` → dispatch per manifest (implement → isolated review → `mark-story-complete`).  
+2. If they asked for overnight / until done, **`/loop`** + `factory/LONG_HORIZON_PROMPT.md` + **factory-long-horizon** (each iteration = conductor tick).
 
 **Reply format:** “Approved → execute” with next story id, branch from `prd.json`, and what you’re implementing first.
 
