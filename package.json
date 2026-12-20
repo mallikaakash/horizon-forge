@@ -1,0 +1,37 @@
+{
+  "name": "horizon-forge",
+  "version": "0.1.0",
+  "description": "Long-horizon software factory harness — in-agent PRD clarify, approve, execute",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mallikaakash/horizon-forge.git"
+  },
+  "bin": {
+    "horizon-forge": "bin/horizon-forge"
+  },
+  "files": [
+    "bin",
+    "factory",
+    "scripts",
+    "tasks",
+    "eval",
+    "docs/FACTORY.md",
+    "docs/INSTALL.md",
+    "docs/templates",
+    "docs/CONCEPTUAL_ARCHITECTURE.md",
+    ".cursor/skills",
+    ".cursor/rules",
+    "AGENTS.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "cursor",
+    "agent",
+    "software-factory",
+    "prd",
+    "autonomous"
+  ]
+}

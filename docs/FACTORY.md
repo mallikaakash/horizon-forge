@@ -2,15 +2,17 @@
 
 This repo ships a **self-contained** long-horizon harness. Verification, guardrails, spec clarification, story generation, playbooks, and decision logging live **in-tree** — not in external plugins.
 
-## Quick start
+## Quick start (in-agent only)
 
-| Step | Action |
-|------|--------|
-| 1 | `factory/PHASE` = `architect` → skill **factory-spec** → `docs/PRD.md` |
-| 2 | User says **PRD approved** → skill **factory-stories** → `tasks/prd.json` |
-| 3 | Set `factory/PHASE` to `execute` |
-| 4 | One story: `./scripts/factory-prompt.sh` + skill **factory-run** |
-| 5 | Overnight: `/loop 45m` + paste `factory/LONG_HORIZON_PROMPT.md` + **factory-long-horizon** |
+See **`factory/START.md`**.
+
+| Step | You say | Agent skill |
+|------|---------|-------------|
+| 1 | `Start a factory mission: …` | **factory-spec** — clarifies in chat, drafts `docs/PRD.md` each turn |
+| 2 | `Approved` | **factory-approve** → `tasks/prd.json`, `./scripts/factory-approve.sh`, then **factory-run** |
+| 3 | Optional: `run until done` + `/loop` | **factory-long-horizon** + `factory/LONG_HORIZON_PROMPT.md` |
+
+No separate console or plugins.
 
 ## Commands
 

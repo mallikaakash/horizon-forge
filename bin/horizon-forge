@@ -1,0 +1,193 @@
+#!/usr/bin/env bash
+# horizon-forge CLI — install harness into any repo
+set -euo pipefail
+
+VERSION="0.1.0"
+PKG_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+usage() {
+  cat <<EOF
+horizon-forge v${VERSION} — long-horizon software factory harness
+
+Usage:
+  horizon-forge init [PATH]     Copy factory harness into a project (default: .)
+  horizon-forge status [PATH]   Show factory/PHASE and story queue
+  horizon-forge skills install  Copy factory skills to your Cursor skills directory
+  horizon-forge doctor [PATH]   Check jq, scripts, and phase
+  horizon-forge version
+
+Install without cloning:
+  npx github:mallikaakash/horizon-forge init
+  npm install -g horizon-forge   # after npm publish
+
+Options (init):
+  --force    Overwrite existing factory/policy.json and scripts/verify.sh harness block paths
+  --skills   Also run 'skills install' after init
+
+Env:
+  CURSOR_USER_SKILLS   Target for 'skills install' (default: ~/.cursor/skills)
+  HORIZON_FORGE_HOME   Package root when developing (auto-detected from binary)
+EOF
+}
+
+log() { printf 'horizon-forge: %s\n' "$*"; }
+die() { log "error: $*" >&2; exit 1; }
+
+copy_into() {
+  local rel="$1"
+  local target_root="$2"
+  local src="$PKG_ROOT/$rel"
+  local dst="$target_root/$rel"
+  if [[ ! -e "$src" ]]; then
+    return 0
+  fi
+  mkdir -p "$(dirname "$dst")"
+  if [[ -d "$src" ]]; then
+    mkdir -p "$dst"
+    if command -v rsync >/dev/null 2>&1; then
+      rsync -a "$src/" "$dst/"
+    else
+      cp -R "$src/." "$dst/"
+    fi
+  else
+    cp "$src" "$dst"
+  fi
+}
+
+cmd_init() {
+  local target="."
+  local force=0
+  local also_skills=0
+
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --force) force=1; shift ;;
+      --skills) also_skills=1; shift ;;
+      -*) die "unknown option: $1" ;;
+      *) target="$1"; shift ;;
+    esac
+  done
+
+  target="$(cd "$target" && pwd)"
+
+  if [[ -f "$target/factory/policy.json" ]] && [[ "$force" -ne 1 ]]; then
+    die "factory already present in $target (use --force to merge-overwrite files)"
+  fi
+
+  log "installing harness into $target"
+
+  for rel in \
+    factory \
+    scripts \
+    tasks \
+    eval \
+    docs/templates \
+    docs/FACTORY.md \
+    docs/INSTALL.md \
+    docs/CONCEPTUAL_ARCHITECTURE.md \
+    .cursor/skills \
+    .cursor/rules; do
+    copy_into "$rel" "$target"
+  done
+
+  if [[ ! -f "$target/AGENTS.md" ]]; then
+    cp "$PKG_ROOT/AGENTS.md" "$target/AGENTS.md"
+  elif ! grep -q "long-horizon software factory" "$target/AGENTS.md" 2>/dev/null; then
+    {
+      echo ""
+      echo "<!-- horizon-forge -->"
+      cat "$PKG_ROOT/AGENTS.md"
+    } >>"$target/AGENTS.md"
+    log "appended AGENTS.md factory section"
+  fi
+
+  mkdir -p "$target/docs"
+  if [[ ! -f "$target/docs/ARCHITECTURE.md" ]]; then
+  cp "$PKG_ROOT/docs/ARCHITECTURE.md" "$target/docs/ARCHITECTURE.md" 2>/dev/null || true
+  fi
+
+  printf 'architect\n' >"$target/factory/PHASE"
+  chmod +x "$target"/scripts/*.sh 2>/dev/null || true
+
+  log "done — open factory/START.md and say: Start a factory mission: …"
+  if [[ "$also_skills" -eq 1 ]]; then
+    cmd_skills_install
+  fi
+}
+
+cmd_status() {
+  local target="${1:-.}"
+  target="$(cd "$target" && pwd)"
+  if [[ -x "$target/scripts/factory-status.sh" ]]; then
+    (cd "$target" && ./scripts/factory-status.sh)
+  else
+    die "no factory in $target — run: horizon-forge init $target"
+  fi
+}
+
+cmd_doctor() {
+  local target="${1:-.}"
+  target="$(cd "$target" && pwd)"
+  command -v jq >/dev/null || log "warn: jq not installed (required for stories)"
+  [[ -x "$target/scripts/verify.sh" ]] || die "missing scripts/verify.sh"
+  [[ -f "$target/factory/policy.json" ]] || die "missing factory/policy.json"
+  log "harness files ok"
+  cmd_status "$target"
+}
+
+skills_dest() {
+  if [[ -n "${CURSOR_USER_SKILLS:-}" ]]; then
+    printf '%s\n' "$CURSOR_USER_SKILLS"
+    return
+  fi
+  if [[ -d "$HOME/Library/Application Support/Cursor/AgentStores" ]]; then
+    find "$HOME/Library/Application Support/Cursor/AgentStores" -path '*/files/skills' -type d 2>/dev/null | head -n1
+    return
+  fi
+  printf '%s\n' "$HOME/.cursor/skills"
+}
+
+cmd_skills_install() {
+  local dest
+  dest="$(skills_dest)"
+  [[ -n "$dest" ]] || die "could not resolve skills directory — set CURSOR_USER_SKILLS"
+  mkdir -p "$dest"
+
+  for skill_dir in "$PKG_ROOT"/.cursor/skills/*/; do
+    [[ -d "$skill_dir" ]] || continue
+    name="$(basename "$skill_dir")"
+    if command -v rsync >/dev/null 2>&1; then
+      rsync -a "${skill_dir%/}/" "$dest/$name/"
+    else
+      rm -rf "$dest/$name"
+      cp -R "${skill_dir%/}" "$dest/$name"
+    fi
+    log "installed skill: $name → $dest/$name"
+  done
+}
+
+cmd_version() {
+  echo "horizon-forge ${VERSION}"
+  echo "package: ${PKG_ROOT}"
+}
+
+main() {
+  local cmd="${1:-}"
+  shift || true
+  case "$cmd" in
+    init) cmd_init "$@" ;;
+    status) cmd_status "$@" ;;
+    doctor) cmd_doctor "$@" ;;
+    skills)
+      sub="${1:-}"
+      shift || true
+      [[ "$sub" == "install" ]] || die "usage: horizon-forge skills install"
+      cmd_skills_install
+      ;;
+    version | -v | --version) cmd_version ;;
+    help | -h | --help | "") usage ;;
+    *) die "unknown command: $cmd (try --help)" ;;
+  esac
+}
+
+main "$@"

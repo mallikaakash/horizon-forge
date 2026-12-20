@@ -1,13 +1,8 @@
-# Phase 0 — spec clarification (new chat, Plan mode OK)
+# Spec clarification (in this chat)
 
-`factory/PHASE` must be `architect`.
+Use **factory/START.md** — the flow is:
 
-```text
-Phase 0 only — read and follow the factory-spec skill.
+1. `Start a factory mission: …` → **factory-spec** (to-and-fro here)  
+2. `Approved` → **factory-approve** → execution starts automatically  
 
-<Product one-liner here>
-
-Do not implement application features. Do not run factory-run or /loop until tasks/prd.json exists and factory/PHASE is execute.
-```
-
-When scope is locked, say **PRD approved**, then use **factory-stories** and set `factory/PHASE` to `execute`.
+No extra apps or plugins.

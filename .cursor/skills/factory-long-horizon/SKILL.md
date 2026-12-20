@@ -9,6 +9,7 @@ description: >-
 
 ## Before starting
 
+- User already said **Approved** (factory-approve) unless they only want the loop without a fresh approve
 - `factory/PHASE` is `execute` or `optimize`
 - `tasks/prd.json` exists with incomplete stories **or** metrics milestones
 - User opted in ("run until done", "long horizon", overnight)

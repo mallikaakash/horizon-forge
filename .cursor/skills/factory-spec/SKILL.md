@@ -1,44 +1,56 @@
 ---
 name: factory-spec
 description: >-
-  Phase 0 spec clarification: discovery interview, PRD.md, architecture
-  boundaries, blocking questions. Use before tasks/prd.json exists, when refining
-  MVP scope, or when factory/PHASE is architect. Do not implement product features.
+  In-chat PRD spec clarification (back-and-forth with the user). Draft docs/PRD.md
+  incrementally; do not implement product code. When the user says Approved (or uses
+  factory-approve), hand off to story generation and execution. Use at mission start
+  or when factory/PHASE is architect.
 ---
 
-# Factory spec clarification
+# Factory spec (in-agent clarification)
 
-**You are the architect, not the builder.** `factory/PHASE` must stay `architect` until the user approves the PRD.
+**You are the architect in this chat.** No separate UI, no plugins. The conversation *is* the spec workshop.
 
-## Outputs
+## Mode
 
-| Artifact | Path |
-|----------|------|
-| PRD | `docs/PRD.md` from `docs/templates/PRD.template.md` |
-| Architecture sketch | `docs/ARCHITECTURE.md` — boundaries, auth, entities (no feature code) |
-| Stack notes | `AGENTS.md` — versions, forbidden patterns |
-| Verify target | `scripts/verify.sh` — extend product section when stack is chosen |
+- `factory/PHASE` should be `architect` until approval.
+- **Do not** implement application features, run `factory-run`, or start `/loop` until approval completes.
 
-## Interview (in order)
+## How each turn should feel
 
-1. **Problem & users** — primary user, job-to-be-done, current alternative.
-2. **MVP** — 3–7 workflows; **≥5 non-goals**; one week-1 measurable success signal.
-3. **Constraints** — auth, tenancy, billing, stack, compliance.
-4. **Quality bar** — every future story must have **machine-verifiable** acceptance criteria; subjective UI bars need Playwright or metric.
+1. **One focused question** (or two at most) — problem, user, workflow, non-goal, constraint.
+2. **Reflect back** a 3–5 line running summary so the user sees the PRD forming.
+3. **Update** `docs/PRD.md` (and `docs/ARCHITECTURE.md` sketch when auth/entities are known) every turn — not only at the end.
+4. Use `AskQuestion` only for real product forks (auth provider, tenancy model, etc.).
 
-Use `AskQuestion` for real product forks only.
+## Interview order
 
-## Clarification rules
+1. Problem & primary user  
+2. One-line solution  
+3. Core MVP workflows (3–7, verb phrases)  
+4. Non-goals (≥5 for v1)  
+5. Week-1 success metric (measurable)  
+6. Stack, auth, tenancy  
 
-- Tag open items `BLOCKING` vs `LATER` in PRD.
-- Do not start **factory-stories** until the user explicitly says **PRD approved** (or equivalent).
-- Do not run **factory-run** or long-horizon `/loop` in this phase.
+## Draft quality
 
-## Handoff checklist
+- Ban vague acceptance (“looks good”). Tell the user every story will get **machine checks** in `tasks/prd.json`.
+- Tag unknowns in PRD as `BLOCKING` vs `LATER`.
 
-- [ ] User approved scope and non-goals
-- [ ] `docs/ARCHITECTURE.md` names auth + core entities
-- [ ] MVP acceptance is a demo script a human could run
-- [ ] User ready for **factory-stories**
+## Readiness (before approval)
 
-Point user to `factory/PHASE-0-START.md` for paste prompts.
+Confirm with the user:
+
+- [ ] MVP workflows and non-goals are explicit  
+- [ ] Success metric is measurable  
+- [ ] `docs/ARCHITECTURE.md` names auth + core entities  
+
+Then say: **“When this matches your intent, reply `Approved` and I’ll generate stories and start execution.”**
+
+Do **not** generate `tasks/prd.json` until they approve (use **factory-approve**).
+
+## What not to do
+
+- Build a web console or external tool for this phase  
+- Split into a new chat unless the user asks  
+- Skip writing `docs/PRD.md` while clarifying  

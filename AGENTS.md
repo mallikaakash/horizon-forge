@@ -45,10 +45,13 @@ Use project skills under `.cursor/skills/`:
 
 | Skill | When |
 |-------|------|
-| `factory-spec` | Phase 0, PRD gaps, blocking questions |
-| `factory-stories` | PRD approved → `tasks/prd.json` |
+| `factory-spec` | Mission start — in-chat PRD clarification |
+| `factory-approve` | User says `Approved` → stories + execute + first run |
+| `factory-stories` | Used inside factory-approve (or manual regen) |
 | `factory-run` | One story |
 | `factory-long-horizon` | Loop until predicate true |
+
+Entry: `factory/START.md`.
 
 ## Long horizon
 
