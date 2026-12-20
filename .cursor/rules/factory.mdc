@@ -1,0 +1,13 @@
+---
+description: Long-horizon software factory — use in-repo skills and gates
+globs:
+alwaysApply: true
+---
+
+When doing factory work in this repository:
+
+1. Read `factory/PHASE` and `AGENTS.md`.
+2. Use project skills under `.cursor/skills/factory-*` — not external pstack/poteto plugins.
+3. Never mark `tasks/prd.json` stories complete without `./scripts/verify.sh` and `./scripts/mark-story-complete.sh`.
+4. Read and update `factory/guardrails.md` when you learn a recurring pitfall.
+5. Log meaningful decisions with `./scripts/log-decision.sh`.
